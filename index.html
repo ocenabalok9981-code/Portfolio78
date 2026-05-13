@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>বারুদ ষড়যন্ত্র ও স্টুয়ার্ট দ্বন্দ্ব · ইংল্যান্ডের ইতিহাস</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Baloo+Da+2:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Serif Bengali', serif;
+      background: #0f0a0a;
+      color: #f0dfc8;
+      line-height: 1.8;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    /* 4D ember & spark canvas */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+    /* Gunpowder Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(15, 10, 10, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 2px solid #d95b2b;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Baloo Da 2', cursive;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #e67e22;
+      text-shadow: 0 0 15px #c4450c;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #d98c5c;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover {
+      color: #f7b05e;
+      border-bottom-color: #d95b2b;
+    }
+    /* Hero with cartoon gunpowder barrel */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 30% 40%, #2b1a14, #0f0a0a);
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+    .hero svg.barrel-svg {
+      width: 250px;
+      margin-bottom: 2rem;
+      filter: drop-shadow(0 0 30px #e67e22);
+      animation: shake 3s ease-in-out infinite;
+    }
+    @keyframes shake {
+      0% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(2deg) translateY(-5px); }
+      75% { transform: rotate(-2deg) translateY(5px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+    .hero h1 {
+      font-size: 4rem;
+      color: #f7b05e;
+      text-shadow: 4px 4px 0 #3b1f0b;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      color: #dbb488;
+    }
+    .section {
+      padding: 5rem 5%;
+      position: relative;
+    }
+    .section-title {
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: #e67e22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .section-title i {
+      font-size: 2.2rem;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .ember-card {
+      background: rgba(25, 15, 10, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 2.2rem;
+      border-radius: 20px;
+      border: 1px solid #d95b2b;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.8), inset 0 0 20px rgba(217,91,43,0.15);
+      transition: 0.4s;
+    }
+    .ember-card:hover {
+      transform: translateY(-6px);
+      border-color: #f7b05e;
+      box-shadow: 0 25px 45px rgba(217,91,43,0.35);
+    }
+    .ember-card h3 {
+      color: #f7b05e;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .flip-card {
+      background: transparent;
+      width: 300px;
+      height: 340px;
+      perspective: 1200px;
+      margin: 2rem auto;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: #2c1a0e;
+      border: 2px solid #d95b2b;
+      box-shadow: 0 15px 35px black;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background: #3b220f;
+      border-color: #f7b05e;
+      text-align: left;
+      overflow-y: auto;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .timeline-item {
+      display: flex;
+      width: 80%;
+      margin: 2rem 0;
+      background: rgba(30, 18, 10, 0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 30px;
+      padding: 1.8rem;
+      border-left: 8px solid #d95b2b;
+      transition: 0.5s;
+      transform-style: preserve-3d;
+    }
+    .timeline-item:hover {
+      transform: rotateX(2deg) scale(1.02);
+      background: rgba(45, 28, 15, 0.9);
+    }
+    .timeline-year {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #f7b05e;
+      margin-right: 2rem;
+      min-width: 110px;
+    }
+    .accordion-item {
+      background: #2c1a0e;
+      margin: 1rem 0;
+      border-radius: 15px;
+      border: 1px solid #d95b2b;
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 1.2rem;
+      font-weight: 700;
+      background: #3b220f;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      color: #f7b05e;
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background: #1f1108;
+      padding: 0 1.5rem;
+      color: #e3dcc8;
+    }
+    .accordion-body.open {
+      max-height: 400px;
+      padding: 1.5rem;
+    }
+    blockquote {
+      font-style: italic;
+      border-left: 4px solid #d95b2b;
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      color: #f7b05e;
+      font-size: 1.2rem;
+    }
+    footer {
+      background: #0a0705;
+      text-align: center;
+      padding: 2rem;
+      border-top: 2px solid #d95b2b;
+      color: #baa78b;
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.8rem; }
+      .timeline-item { flex-direction: column; width: 95%; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+  <div class="content-wrapper">
+    <nav>
+      <div class="logo">💥 বারুদ ও বিরোধ</div>
+      <div class="nav-links">
+        <a href="#gunpowder">⚫ বারুদ ষড়যন্ত্র</a>
+        <a href="#conflict">⚔️ রাজা বনাম পার্লামেন্ট</a>
+        <a href="#impact">📜 প্রভাব ও উত্তরাধিকার</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <svg class="barrel-svg" viewBox="0 0 180 140" fill="none">
+        <rect x="50" y="50" width="80" height="60" fill="#5c3a21" stroke="#8b5a2b" stroke-width="3" rx="10"/>
+        <circle cx="70" cy="80" r="8" fill="#3a2010" stroke="#a0522d" stroke-width="2"/>
+        <circle cx="110" cy="80" r="8" fill="#3a2010" stroke="#a0522d" stroke-width="2"/>
+        <path d="M40 55 L50 55 L50 105 L40 105 Z" fill="#6b4226"/>
+        <path d="M140 55 L130 55 L130 105 L140 105 Z" fill="#6b4226"/>
+        <path d="M75 30 L60 55 M105 30 L120 55" stroke="#d95b2b" stroke-width="4" fill="none"/>
+        <circle cx="90" cy="22" r="12" fill="#e67e22" opacity="0.7"/>
+        <path d="M80 18 L85 8 L95 8 L100 18" fill="#f7b05e"/>
+      </svg>
+      <h1 data-aos="zoom-in">বারুদ ষড়যন্ত্র ১৬০৫</h1>
+      <p data-aos="fade-up">পার্লামেন্টের নিচে ৩৬ ব্যারেল বারুদ · রাজা ও পার্লামেন্টের দ্বন্দ্বের অগ্নিস্ফুলিঙ্গ</p>
+    </div>
+
+    <!-- ১. বারুদ ষড়যন্ত্র -->
+    <div class="section" id="gunpowder">
+      <h2 class="section-title" data-aos="flip-up"><i class="fas fa-bomb"></i> বারুদ ষড়যন্ত্র (The Gunpowder Plot) <i class="fas fa-bomb"></i></h2>
+      <div class="grid-2col">
+        <div class="ember-card"><h3><i class="fas fa-users"></i> ষড়যন্ত্রকারী</h3><p>রবার্ট ক্যাটসবির নেতৃত্বে একদল কট্টর ক্যাথলিক যুবক এই পরিকল্পনা করে।</p></div>
+        <div class="ember-card"><h3><i class="fas fa-cross"></i> কারণ</h3><p>প্রথম জেমস ক্যাথলিকদের প্রতি কঠোর নীতি গ্রহণ করলে ক্ষুব্ধ হয়ে তারা রাজাকে হত্যা করতে চায়।</p></div>
+        <div class="ember-card"><h3><i class="fas fa-door-closed"></i> গোপন আস্তানা</h3><p>পার্লামেন্ট ভবনের নিচে একটি ঘর ভাড়া নিয়ে সেখানে ৩৬ ব্যারেল বারুদ জমা করা হয়।</p></div>
+        <div class="ember-card"><h3><i class="fas fa-envelope"></i> বিশ্বাসঘাতক চিঠি</h3><p>একজন ষড়যন্ত্রকারী তাঁর আত্মীয়কে সতর্ক করে একটি বেনামী চিঠি পাঠান, যা রাজার হাতে পৌঁছে যায়।</p></div>
+      </div>
+      <div class="flip-card" data-aos="flip-right">
+        <div class="flip-card-inner">
+          <div class="flip-card-front"><i class="fas fa-user-secret" style="font-size:4rem; color:#e67e22;"></i><span>গাই ফকস</span></div>
+          <div class="flip-card-back"><p>গাই ফকসকে ৫ নভেম্বর ভোরে বারুদসহ হাতেনাতে গ্রেপ্তার করা হয়। পরে সকল ষড়যন্ত্রকারীকে মৃত্যুদণ্ড দেওয়া হয়।</p></div>
+        </div>
+      </div>
+      <div class="accordion" data-aos="fade-up">
+        <div class="accordion-item"><div class="accordion-header">🔥 গাই ফকস নাইট (বনফায়ার নাইট) <i class="fas fa-chevron-down"></i></div><div class="accordion-body"><p>প্রতি বছর ৫ নভেম্বর ইংল্যান্ডে আতশবাজি ও কুশপুত্তলিকা পুড়িয়ে বারুদ ষড়যন্ত্রের ব্যর্থতা উদযাপন করা হয় — যা 'গাই ফকস নাইট' নামে পরিচিত।</p></div></div>
+      </div>
+    </div>
+
+    <!-- ২. রাজা ও পার্লামেন্টের দ্বন্দ্ব -->
+    <div class="section" id="conflict" style="background: #140d08;">
+      <h2 class="section-title" data-aos="flip-down"><i class="fas fa-crown"></i> রাজা ও পার্লামেন্টের দ্বন্দ্বের কারণ <i class="fas fa-landmark"></i></h2>
+      <div class="grid-2col">
+        <div class="ember-card"><h3><i class="fas fa-hand-point-up"></i> খোদায়ী অধিকার</h3><p>স্টুয়ার্ট রাজারা নিজেদের ঈশ্বরের প্রতিনিধি মনে করতেন, পার্লামেন্টের কাছে জবাবদিহি নয়।</p></div>
+        <div class="ember-card"><h3><i class="fas fa-coins"></i> কর সংক্রান্ত বিরোধ</h3><p>পার্লামেন্টের অনুমতি ছাড়া 'শিপ মানি'সহ নানা কর চাপিয়ে রাজারা আইন ভঙ্গ করতেন।</p></div>
+        <div class="ember-card"><h3><i class="fas fa-church"></i> ধর্মীয় সংঘাত</h3><p>রাজাদের অ্যাংলিকান নীতির বিরুদ্ধে পার্লামেন্টের পিউরিটান সদস্যরা চার্চ সংস্কারের দাবি জানাতেন।</p></div>
+        <div class="ember-card"><h3><i class="fas fa-door-closed"></i> পার্লামেন্ট ভেঙে দেওয়া</h3><p>প্রথম চার্লস ১১ বছর (১৬২৯-১৬৪০) কোনো পার্লামেন্ট ডাকেননি; একক শাসন চালান।</p></div>
+      </div>
+      <div class="timeline" style="margin-top:3rem;" data-aos="fade-up">
+        <div class="timeline-item"><div class="timeline-year">১৬০৩</div><div><h3>প্রথম জেমস সিংহাসনে</h3><p>স্টুয়ার্ট বংশের সূচনা; ডিভাইন রাইট তত্ত্বের প্রচার শুরু।</p></div></div>
+        <div class="timeline-item"><div class="timeline-year">১৬২৯</div><div><h3>পার্লামেন্ট ভেঙে দেওয়া</h3><p>প্রথম চার্লস ১১ বছরের ব্যক্তিগত শাসন শুরু করেন।</p></div></div>
+        <div class="timeline-item"><div class="timeline-year">১৬৪০</div><div><h3>পার্লামেন্ট পুনরাহ্বান</h3><p>অর্থ সংকটে রাজা বাধ্য হয়ে পার্লামেন্ট ডাকেন; দ্বন্দ্ব চরমে ওঠে।</p></div></div>
+        <div class="timeline-item"><div class="timeline-year">১৬৪২</div><div><h3>গৃহযুদ্ধ শুরু</h3><p>রাজা ও পার্লামেন্টের মধ্যে সশস্ত্র সংঘাত; রাজতন্ত্রের পতনের সূচনা।</p></div></div>
+      </div>
+      <blockquote data-aos="fade-up">"এই দ্বন্দ্বই পরবর্তীতে ইংল্যান্ডের গৃহযুদ্ধ ডেকে আনে, যার ফলে রাজা প্রথম চার্লসকে মৃত্যুদণ্ড দেওয়া হয়।"</blockquote>
+    </div>
+
+    <!-- নিজ থেকে যোগ: প্রভাব ও উত্তরাধিকার -->
+    <div class="section" id="impact">
+      <h2 class="section-title" data-aos="zoom-out"><i class="fas fa-history"></i> ঘটনাগুলোর প্রভাব ও উত্তরাধিকার <i class="fas fa-history"></i></h2>
+      <div class="grid-2col">
+        <div class="ember-card"><h3><i class="fas fa-parachute-box"></i> ক্যাথলিক বিদ্বেষ বৃদ্ধি</h3><p>বারুদ ষড়যন্ত্রের পর ইংল্যান্ডে ক্যাথলিকদের প্রতি নির্যাতন ও সন্দেহের মাত্রা বহুগুণ বেড়ে যায়।</p></div>
+        <div class="ember-card"><h3><i class="fas fa-vote-yea"></i> পার্লামেন্টের ক্ষমতা বৃদ্ধি</h3><p>দ্বন্দ্ব ও গৃহযুদ্ধের মাধ্যমে এটি স্পষ্ট হয় যে, রাজাও আইনের ঊর্ধ্বে নন; পার্লামেন্টই জনগণের প্রকৃত প্রতিনিধি।</p></div>
+        <div class="ember-card"><h3><i class="fas fa-fire-alt"></i> গাই ফকসের প্রতীকী মর্যাদা</h3><p>আধুনিক যুগে গাই ফকসের মুখোশ প্রতিবাদ ও রাষ্ট্রবিরোধী আন্দোলনের প্রতীকে পরিণত হয়েছে।</p></div>
+        <div class="ember-card"><h3><i class="fas fa-book-open"></i> সংবিধানিক উন্নয়ন</h3><p>এই ঘটনাগুলোই ১৬৮৮ সালের গৌরবময় বিপ্লব ও বিল অফ রাইটসের মতো ভবিষ্যৎ সংস্কারের পথ তৈরি করে দেয়।</p></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>💥 বারুদ ও বিরোধ · ডিজাইন: 2D কার্টুন, 3D ফ্লিপ, 4D টাইমলাইন</p>
+      <p style="color:#e67e22;">© ২০২৬ ইতিহাসের আলো · শিক্ষামূলক ওয়েবসাইট</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: false, mirror: true });
+
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.nextElementSibling.classList.toggle('open');
+      });
+    });
+
+    // 4D Ember & Spark Particles
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let particles = [];
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = Math.random() * 0.6 - 0.3;
+        this.speedY = Math.random() * 0.6 - 0.3;
+        this.color = `rgba(230, 126, 34, ${Math.random() * 0.5 + 0.3})`;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    for (let i = 0; i < 140; i++) particles.push(new Particle());
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
